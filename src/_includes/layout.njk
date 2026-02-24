@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{ title or "Mon Site" }}</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="MonSite"></a>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="/categories/actualites/">Actualit�s</a></li>
+          <li class="dropdown culture-dropdown">
+            <a href="/categories/culture/" class="dropdown-toggle" aria-expanded="false">Culture</a>
+            <ul class="dropdown-menu">
+              <li><a href="/categories/culture/#cinema">Cin�ma</a></li>
+              <li><a href="/categories/culture/#litterature">Litt�rature</a></li>
+            </ul>
+          </li>
+          <li><a href="/categories/vie-pratique/">Vie pratique</a></li>
+        </ul>
+      </nav>
+      <button class="nav-toggle" aria-label="Toggle menu"></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="page">
+      <h1 class="page-title">{{ title }}</h1>
+
+
+      <section class="page-content">
+        {{ content | safe }}
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <!-- copyright removed per user request -->
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle + dropdown toggles
+    (function(){
+      const btn = document.querySelector('.nav-toggle');
+      const nav = document.querySelector('.main-nav');
+      btn && btn.addEventListener('click', () => { nav.classList.toggle('open'); });
+
+      // Dropdown toggle buttons (mobile & desktop)
+      const dropdownToggles = document.querySelectorAll('.dropdown > .dropdown-toggle');
+      dropdownToggles.forEach(toggle => {
+        toggle.addEventListener('click', (e) => {
+          e.preventDefault();
+          const li = toggle.closest('.dropdown');
+          const opened = li.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', opened ? 'true' : 'false');
+        });
+      });
+
+      // Close dropdowns when clicking outside
+      document.addEventListener('click', (e) => {
+        if(!e.target.closest('.dropdown')) {
+          document.querySelectorAll('.dropdown.open').forEach(d => {
+            d.classList.remove('open');
+            const t = d.querySelector('.dropdown-toggle');
+            if(t) t.setAttribute('aria-expanded','false');
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

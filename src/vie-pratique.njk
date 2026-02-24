@@ -1,0 +1,13 @@
+---
+layout: base.njk
+title: "Vie pratique"
+---
+
+<p>Articles de la catégorie <strong>vie-pratique</strong>.</p>
+
+<section class="cards">
+  {% set vp = collections.articles | selectattr('data.category','equalto','vie-pratique') | list %}
+  {% for item in vp | reverse %}
+    {% include "components/thumb-card.njk" %}
+  {% endfor %}
+</section>

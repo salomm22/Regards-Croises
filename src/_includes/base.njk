@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{% if title %}{{ title }} — {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+  <meta name="description" content="{{ page | metaDescription }}" />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" referrerpolicy="no-referrer" />
+  <meta property="og:title" content="{{ title or site.title }}" />
+  <meta property="og:description" content="{{ page | metaDescription }}" />
+</head>
+<body class="{{ bodyClass or '' }}{% if page.data and page.data.category %} category-{{ page.data.category | lower | replace(' ', '-') }}{% elif category is string %} category-{{ category | lower | replace(' ', '-') }}{% endif %}{% if page.url == '/categories/actualites/' or page.url == '/categories/culture/' or page.url == '/categories/vie-pratique/' or page.url == '/categories/portraits/' %} home home-test{% if page.url == '/categories/actualites/' %} category-actualites{% elif page.url == '/categories/culture/' %} category-culture{% elif page.url == '/categories/vie-pratique/' %} category-vie-pratique{% elif page.url == '/categories/portraits/' %} category-portraits{% endif %}{% endif %}">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="{{ site.title }}"></a>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="/categories/actualites/">Actualités</a></li>
+          <li class="dropdown culture-dropdown">
+            <a href="/categories/culture/">Culture</a>
+            <button class="dropdown-toggle" type="button" aria-expanded="false" aria-label="Ouvrir sous-menu">▾</button>
+            <ul class="dropdown-menu">
+              <li><a href="/categories/culture/#cinema">Cinéma</a></li>
+              <li><a href="/categories/culture/#litterature">Littérature</a></li>
+            </ul>
+          </li>
+          <li><a href="/categories/vie-pratique/">Vie pratique</a></li>
+          <li><a href="/categories/portraits/">Portraits</a></li>
+        </ul>
+      </nav>
+      <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+    </div>
+
+    {% if not (bodyClass and bodyClass.indexOf('post') != -1) %}
+    <div class="site-banner">
+      <img src="/assets/images/banniere-1920x300.png" alt="Bannière du site" width="1920" height="300" />
+    </div>
+    {% endif %}
+
+  </header>
+
+
+
+  {% if (bodyClass and bodyClass.indexOf('home') != -1) or page.url == '/categories/actualites/' or page.url == '/categories/culture/' or page.url == '/categories/vie-pratique/' or page.url == '/categories/portraits/' %}
+    <div class="home-frame">
+      <div class="oblique-banner-container" role="img" aria-label="Bannière principale">
+        <div class="oblique-banner-inner">
+          <div class="oblique-banner-media" role="img" aria-label="Bannière principale" style="background-image:url('/assets/images/banniere-1920x300.png')"></div>
+          <a class="banner-logo-link" href="/" aria-label="Accueil">
+            <img class="banner-logo" src="/assets/images/Logo.svg" alt="{{ site.title }}" />
+          </a>
+          <img class="sr-only" src="/assets/images/banniere-1920x300.png" alt="Bannière principale" />
+        </div>
+      </div>
+
+      <main class="container">
+        {{ content | safe }}
+      </main>
+    </div>
+  {% else %}
+    <main class="container">
+      {{ content | safe }}
+    </main>
+  {% endif %}
+
+  <footer class="site-footer">
+    <div class="container">
+      <!-- copyright removed per user request -->
+      <div class="contact-bar">
+        <a href="mailto:{{ site.contactEmail }}">{{ site.contactEmail }}</a>
+        <a class="linkedin-logo" href="https://www.linkedin.com/in/salomé-nocqs/" target="_blank" rel="noopener" aria-label="Profil LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle + dropdown toggles
+    (function(){
+      const btn = document.querySelector('.nav-toggle');
+      const nav = document.querySelector('.main-nav');
+      btn && btn.addEventListener('click', () => { nav.classList.toggle('open'); });
+
+      // Dropdown toggle buttons (mobile)
+      const dropdownToggles = document.querySelectorAll('.dropdown > .dropdown-toggle');
+      dropdownToggles.forEach(toggle => {
+        toggle.addEventListener('click', (e) => {
+          e.preventDefault();
+          const li = toggle.closest('.dropdown');
+          const opened = li.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', opened ? 'true' : 'false');
+        });
+      });
+
+      // Close dropdowns when clicking outside
+      document.addEventListener('click', (e) => {
+        if(!e.target.closest('.dropdown')) {
+          document.querySelectorAll('.dropdown.open').forEach(d => {
+            d.classList.remove('open');
+            const t = d.querySelector('.dropdown-toggle');
+            if(t) t.setAttribute('aria-expanded','false');
+          });
+        }
+      });
+
+      // Copy link buttons
+      document.addEventListener('click', (e) => {
+        const copy = e.target.closest('.copy-link');
+        if(!copy) return;
+        const url = copy.getAttribute('data-url') || (window.location.origin + window.location.pathname);
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(url).then(() => {
+            copy.textContent = 'Copié ✓';
+            setTimeout(()=> copy.textContent = 'Copier le lien', 1600);
+          });
+        } else {
+          const tmp = document.createElement('input');
+          document.body.appendChild(tmp);
+          tmp.value = url; tmp.select(); document.execCommand('copy'); document.body.removeChild(tmp);
+          copy.textContent = 'Copié ✓';
+          setTimeout(()=> copy.textContent = 'Copier le lien', 1600);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin — MonSite</title>
+  <!-- Decap CMS (Netlify CMS successor) -->
+  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+</head>
+<body>
+  <noscript>
+    <strong>JavaScript must be enabled to use the CMS.</strong>
+  </noscript>
+
+  <script>
+    // Use the site's stylesheet in the preview so the editor sees the real rendering
+    CMS.registerPreviewStyle('/style.css');
+
+    // Ensure Merriweather is available inside the preview iframe and prefer it for body text
+    CMS.registerPreviewStyle('@import url("https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&display=swap"); body{ font-family: "Merriweather", Georgia, serif; }', { raw: true });
+
+    // Live preview template for `articles` collection (mimics site post layout)
+    var PostPreview = createClass({
+      render: function() {
+        var entry = this.props.entry;
+        var title = entry.getIn(['data','title']) || '';
+        var date = entry.getIn(['data','date']) || '';
+        var image = entry.getIn(['data','image']);
+        var imageUrl = this.props.getAsset(image);
+
+        return h('article', { className: 'post' },
+          h('div', { className: 'post-top-logo' },
+            h('a', { className: 'post-top-logo__link', href: '/' }, h('img', { src: '/assets/images/Logo.svg', alt: 'Logo' }))
+          ),
+          h('div', { className: 'article-wrap' },
+            h('header', { className: 'post-header' },
+              h('h1', { className: 'post-title' }, title),
+              h('div', { className: 'post-meta' },
+                h('time', {}, date)
+              )
+            ),
+            imageUrl ? h('div', { className: 'post-banner' }, h('img', { src: imageUrl.toString(), alt: entry.getIn(['data','imageAlt']) || '' })) : null,
+            h('div', { className: 'post-body' }, this.props.widgetFor('body'))
+          )
+        );
+      }
+    });
+
+    CMS.registerPreviewTemplate('articles', PostPreview);
+
+    // Default initialization will pick up /admin/config.yml automatically
+  </script>
+</body>
+</html>

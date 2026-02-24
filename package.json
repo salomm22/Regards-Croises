@@ -1,0 +1,19 @@
+{
+  "name": "monsite",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "npx @11ty/eleventy --serve",
+    "watch": "npx @11ty/eleventy --watch",
+    "build": "npx @11ty/eleventy",
+    "clean": "rimraf _site"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^2.0.1",
+    "@11ty/eleventy-img": "^6.0.4",
+    "reading-time": "^1.2.0",
+    "rimraf": "^6.1.3",
+    "sharp": "^0.34.5",
+    "slugify": "^1.6.6"
+  }
+}

@@ -1,0 +1,6 @@
+<div class="share-buttons">
+  <button class="share copy-link" data-url="{{ site.baseUrl | default('') }}{{ page.url }}"><i class="fa fa-link"></i> Copier le lien</button>
+  <a class="share twitter" href="https://twitter.com/intent/tweet?text={{ title | url_encode }}&url={{ site.baseUrl | default('') }}{{ page.url }}" target="_blank" rel="noopener"><i class="fab fa-twitter"></i></a>
+  <a class="share facebook" href="https://www.facebook.com/sharer/sharer.php?u={{ site.baseUrl | default('') }}{{ page.url }}" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
+  <a class="share linkedin" href="https://www.linkedin.com/shareArticle?mini=true&url={{ site.baseUrl | default('') }}{{ page.url }}&title={{ title | url_encode }}" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i></a>
+</div>

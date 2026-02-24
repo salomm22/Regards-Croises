@@ -1,0 +1,580 @@
+/* Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Poppins:wght@400;600&family=Roboto:wght@400;700&display=swap');
+
+:root{
+  --bg: #F4F1ED; /* Papyrus */
+  --text: #333333; /* Texte (Roboto) */
+  --titles: #D98C3C; /* Titres (Montserrat) */
+  --links: #FF7F11; /* Liens/CTA (Poppins) */
+  --menu: #F4E1C1; /* Menu/Header */
+  --hover: #B86B2C; /* Hover */
+  --borders: #E2C9A3; /* Bordures */
+  --max-width: 1100px;
+  --max-width-article: 560px;
+  --contact-height: 48px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-size:18px;
+  line-height:1.7;
+  font-family: 'Roboto', system-ui, -apple-system, 'Segoe UI', Arial;
+  /* Background image applied to the page */
+  background-color:var(--bg);
+  background-image:url('/assets/images/fond.jpeg');
+  background-attachment:fixed;
+  background-position:center;
+  background-size:cover;
+  background-repeat:no-repeat;
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+} 
+
+/* Keep menu and footer slightly smaller to avoid overflow */
+.main-nav, .site-footer{font-size:16px}
+.container{max-width:var(--max-width);margin:0 auto;padding:0 1rem}
+
+
+/* Allow wider central container for article pages so .article-wrap can be larger */
+body.post .container{max-width:1400px;padding:0 2rem} 
+
+/* Header */
+.site-header{background:var(--menu);border-bottom:1px solid var(--borders)}
+
+
+}
+
+@media (max-width:768px){
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:1.5rem 0} 
+.brand{font-weight:700;color:var(--titles);text-decoration:none;font-family:'Montserrat',sans-serif;font-size:1.15rem}
+.brand img{height:64px; width:auto; display:block; vertical-align:middle;}
+
+.main-nav > ul{list-style:none;margin:0;padding:0;display:flex;gap:1rem}
+.main-nav a{color:var(--text);text-decoration:none;padding:.5rem .75rem;border-radius:4px} 
+.main-nav a:hover{background:var(--hover);color:#fff}
+.dropdown{position:relative}
+.dropdown-menu{position:absolute;left:0;top:100%;background:#fff;border:1px solid var(--borders);padding:.5rem 0;display:none;min-width:160px;z-index:50}
+.dropdown-menu li{display:block}
+.culture-dropdown:hover > .dropdown-menu{display:block}
+.culture-dropdown:focus-within > .dropdown-menu{display:block}
+.dropdown.open > .dropdown-menu{display:block}
+.dropdown-toggle[aria-expanded="true"] + .dropdown-menu{display:block} 
+
+/* Dropdown styles */
+.dropdown {
+  position: relative;
+}
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 100%;
+  min-width: 180px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  z-index: 10;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.dropdown.open > .dropdown-menu {
+  display: block;
+}
+.dropdown-toggle[aria-expanded="true"] {
+  font-weight: bold;
+}
+
+/* Optional: style for dropdown links */
+.dropdown-menu li a {
+  display: block;
+  padding: 0.5em 1em;
+  color: #222;
+  text-decoration: none;
+  transition: background .12s ease, color .12s ease;
+}
+.dropdown-menu li a:hover,
+.dropdown-menu li a:focus {
+  background: #B86B2C;
+  color: #F4F1ED;
+}
+
+.culture-dropdown > a:hover,
+.culture-dropdown > a:focus,
+.culture-dropdown > .dropdown-toggle:hover,
+.culture-dropdown > .dropdown-toggle:focus {
+  background: #B86B2C;
+  color: #F4F1ED;
+}
+
+/* Slight hover variation for submenu items */
+.dropdown-menu li a:hover { filter: brightness(.92); }   
+
+/* Site banner */
+.site-banner{overflow:hidden;background:var(--bg);width:100vw;margin-left:calc((100% - 100vw) / 2)}
+.site-banner img{width:100vw;height:300px;max-width:none;object-fit:cover;object-position:center;display:block}
+@media (max-width:768px){
+  .site-banner img{height:220px}
+} 
+.site-banner picture img{width:100%;height:auto;max-height:300px;object-fit:contain;object-position:center;display:block}
+
+/* Hide default site-banner on home to use oblique banner instead */
+body.home .site-banner{display:none}
+
+/* Oblique banner (biseau) — wrapper + counter-skew (image stays upright) */
+.oblique-banner-container{
+  position:relative;
+  left:50%;
+  transform:translateX(-50%); /* center reliably across viewport */
+  width:100vw;              /* full-bleed */
+  max-width:100%;
+  margin:50px 0;           /* vertical spacing */
+  height:300px;
+  overflow:visible;
+  z-index:10;
+}
+
+.oblique-banner-inner{
+  position:relative;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  transform:skewY(-4deg);
+  transform-origin:top left;
+}
+
+.oblique-banner-inner .oblique-banner-media{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  transform:skewY(4deg);
+  transform-origin:top left;
+  background-size:cover;
+  background-position:center center;
+  background-repeat:no-repeat;
+  backface-visibility:hidden;
+  z-index:1;
+  border:0;
+  outline:none !important;
+  background-color:transparent !important;
+}
+/* debug label removed */
+
+/* screen-reader fallback image */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* debug helpers removed */
+
+
+/* hide previous pseudo if present */
+.oblique-banner-container::before{ display:none; }
+
+/* Ensure header and dropdowns stack above the banner */
+.site-header{ position:relative; z-index:60; }
+.dropdown-menu{ z-index:70; }
+
+@media (max-width:768px){
+  .oblique-banner-container{ height:220px; margin:30px 0; width:100vw; margin-left:0; margin-right:0; }
+  .oblique-banner-inner{ transform:skewY(-3deg) }
+  .oblique-banner-inner .oblique-banner-media{ transform:skewY(3deg); }
+}  
+
+ 
+
+/* Voir plus button */
+.more{margin-top:.5rem;text-align:center}
+.more .btn{display:inline-block;background:var(--links);color:#fff;padding:.5rem .75rem;border-radius:6px;text-decoration:none}
+
+/* Homepage category previews: up to 6 thumbnails per row */
+.cards.home-preview{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.75rem}
+@media (min-width:1200px){
+  .cards.home-preview{grid-template-columns:repeat(4,1fr)}
+} 
+
+/* Homepage: category-blocks (accueil only) */
+/* Homepage: category-blocks (accueil only) */
+/* keep page background as normal; use .home-frame to confine the blue area */
+body.home{ background-color:var(--bg); background-image:none; color:var(--text); }
+
+/* Home frame — central blue column that stops at the guides */
+.home-frame{
+  width:100vw; /* full-bleed background */
+  max-width:100%;
+  margin:0 0 3rem 0;
+  background-color:#2a4555;
+  color:#fff;
+  padding:1.5rem 0 3rem 0;
+  box-shadow: none;
+  overflow-x:hidden; /* prevent horizontal scrollbar */
+}
+
+/* Inline category sub-navigation (used on /culture/) */
+.category-subnav{display:flex;gap:.5rem;align-items:center;margin:.5rem 0 1rem 0;flex-wrap:wrap}
+.category-subnav a{color:var(--text);text-decoration:none;padding:.35rem .6rem;border-radius:8px;border:1px solid transparent;transition:all .12s ease;font-weight:600;background:transparent}
+.category-subnav a:hover,.category-subnav a:focus{background:var(--links);color:#fff;border-color:rgba(0,0,0,0.06)}
+/* dark background variant when page inside .home-frame */
+.home-frame .category-subnav a{color:#fff;background:transparent;border-color:rgba(255,255,255,0.02)}
+.home-frame .category-subnav a:hover,.home-frame .category-subnav a:focus{background:var(--hover);color:#fff}
+@media (max-width:768px){.category-subnav{gap:.35rem;padding-right:0}.category-subnav a{padding:.4rem .5rem;font-size:.95rem}}
+
+/* portraits: use the same card/grid sizing as other category blocks (max 4 per row)
+   and prevent a single item from stretching full-width by constraining card width */
+body.category-portraits .category-block .cards.home-preview{
+  gap:20px;
+  grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  justify-content:center; /* center small grids when there are few items */
+}
+@media (min-width:1200px){ body.category-portraits .category-block .cards.home-preview{grid-template-columns:repeat(4,1fr)} }
+/* constrain each card so a single item stays thumbnail-sized */
+body.category-portraits .category-block .cards.home-preview > .card{ max-width:320px; width:100%; }
+/* keep thumbnail titles consistent with other category blocks */
+body.category-portraits .category-block .thumb-title{color:var(--text)}
+.home-frame .container{ max-width:var(--max-width); margin:48px auto 0; position:relative; z-index:20; }
+@media (max-width:768px){ .home-frame{ width:100vw; margin:0; padding:0.75rem 0 1.5rem 0 } }
+
+/* ===== Variant for index-test: page background (Fondact) + color band banner under header ===== */
+/* Use Fondact (case-sensitive filename) as page background; fallback to fond.jpeg */
+body.home-test{
+  background-image: url('/assets/images/Fondact.jpeg'), url('/assets/images/fond.jpeg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-color: transparent;
+}
+/* ensure header sits above the banner */
+body.home-test .site-header{ position: relative; z-index:120; }
+/* keep home-frame transparent (background on body) */
+body.home-test .home-frame{ background-color: transparent; }
+
+/* category-specific backgrounds */
+body.category-vie-pratique.home-test{
+  background-image: url('/assets/images/Fondvp.jpeg'), url('/assets/images/fond.jpeg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+/* apply same background to article pages in the same category */
+body.post.category-vie-pratique{
+  background-image: url('/assets/images/Fondvp.jpeg'), url('/assets/images/fond.jpeg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+/* culture uses the site 'fond' image */
+body.category-culture.home-test{
+  background-image: url('/assets/images/fond.jpeg'), url('/assets/images/fond.jpeg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+body.post.category-culture{
+  background-image: url('/assets/images/fond.jpeg'), url('/assets/images/fond.jpeg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+/* actualités background for category pages + article pages */
+body.category-actualites.home-test,
+body.post.category-actualites{
+  background-image: url('/assets/images/Fondacc.jpg'), url('/assets/images/fond.jpeg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+/* replace banner image by a solid color band on the test homepage (oblique) */
+body.home-test .oblique-banner-media{
+  background-image: none !important;
+  background-color: #2a4555 !important;
+}
+/* ensure default header banner (site-banner) is hidden on the test page */
+body.home-test .site-banner{ display:none !important; }
+/* use clip-path on container so BOTH edges (top + bottom) are oblique and parallel;
+   inner content remains upright (no counter-skew) */
+body.home-test .oblique-banner-container{
+  margin:96px 0 48px 0;    /* slight downward shift (top gap increased) */
+  height:420px;
+  position:relative;
+  left:50%;
+  width:100vw;             /* ensure full-bleed after using left/translate */
+  transform:translateX(-50%) translateY(-3cm); /* move banner up by 3cm */
+  /* more oblique: top & bottom remain parallel (top-left moved from 14% → 22%) */
+  -webkit-clip-path: polygon(0 22%, 100% 8%, 100% 86%, 0 100%);
+  clip-path: polygon(0 22%, 100% 8%, 100% 86%, 0 100%);
+  overflow:hidden;          /* clip corners created by the clip-path */
+  z-index:5;
+}
+body.home-test .oblique-banner-inner{
+  position:relative;
+  width:100%;
+  height:100%;
+  transform:none;    /* inner stays straight */
+  transform-origin:top left;
+  top:0;left:0;
+}
+body.home-test .oblique-banner-inner .oblique-banner-media{
+  transform:none;          /* keep media upright */
+  transform-origin:top left;
+}
+/* responsive heights & spacing (keep smaller upward shift on narrow screens) */
+@media (max-width:1024px){ body.home-test .oblique-banner-container{ margin:56px 0 32px 0; height:300px; transform:translateX(-50%) translateY(-2cm); } }
+@media (max-width:768px){ body.home-test .oblique-banner-container{ margin:36px 0 20px 0; height:220px; transform:translateX(-50%) translateY(-1.2cm); } }
+
+/* remove any banner pseudo text on test page */
+body.home-test .oblique-banner-inner .oblique-banner-media::after{ display:none !important; }
+
+/* centered logo inside the oblique banner */
+.banner-logo-link{ position:absolute; left:50%; top:58%; transform:translate(-50%,-58%); z-index:20; display:inline-block; }
+.banner-logo{ width:clamp(280px,30vw,680px); height:auto; display:block; filter: drop-shadow(0 14px 40px rgba(0,0,0,0.34)); }
+@media (max-width:1024px){ .banner-logo{ width:clamp(220px,28vw,460px) } }
+@media (max-width:768px){ .banner-logo{ width:clamp(160px,34vw,360px) } }
+
+/* debug badge removed for final layout */
+.home-frame{ position:relative; }
+body.home-test{ padding-top:0; }
+
+
+
+/* Remove header separator / make banner blend with home background */
+body.home .site-header{ border-bottom: 0 }
+.site-banner{ background-color: #2a4555 }
+
+/* Ensure first block is detached from the banner on home */
+/* reduced top gap so the first content block is visible immediately on page load */
+body.home .category-block:first-of-type{ margin-top:2rem }
+@media (max-width:1024px){ body.home .category-block:first-of-type{ margin-top:1.5rem } }
+@media (max-width:768px){ body.home .category-block:first-of-type{ margin-top:1rem } }
+
+.category-block{
+  padding:30px;
+  border-radius:12px;
+  margin:3.5rem 0 3.5rem 0; /* réhaussement : espace au-dessus + espacement inférieur conservé */
+  background: transparent;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+  color: var(--text); /* ensure readable dark text inside blocks */
+}
+@media (max-width:768px){ .category-block{ margin:2rem 0 2rem 0 } }
+.category-block:nth-of-type(odd){
+  background: var(--bg);
+}
+.category-block:nth-of-type(even){
+  background: #FFFFFF;
+}
+
+/* Ensure links and titles inside blocks are dark for contrast on both backgrounds */
+.category-block a, .category-block .thumb-title{ color: var(--text); }
+.category-block .more .btn{ color: var(--links); border-radius:8px }
+
+/* Homepage: category titles match page background color */
+body.home .category-block h2 a{ color: #2a4555; }
+body.home .category-block h2 a:hover{ color: #2a4555; opacity:0.9 }
+
+ 
+.category-block .cards.home-preview{
+  gap:20px;
+}
+@media (min-width:1200px){
+  .category-block .cards.home-preview{grid-template-columns:repeat(4,1fr)}
+}
+.category-block .card{border:none;background:transparent}
+.category-block .thumb{overflow:hidden;border-radius:8px}
+.category-block .thumb img{transition:transform .18s ease}
+.category-block .thumb:hover img, .category-block .thumb img:focus{transform:scale(1.035)}
+.category-block .more{margin-top:.75rem;text-align:right}
+.category-block .more .btn{
+  display:inline-block;
+  background:transparent;
+  color:var(--links);
+  font-family:'Poppins',sans-serif;
+  padding:.5rem .75rem;
+  border-radius:6px;
+  text-decoration:none;
+}
+.category-block .more .btn:hover, .category-block .more .btn:focus{
+  background:var(--hover);
+  color:#fff;
+}
+
+/* Thumbnail component title */
+.thumb-card .thumb-title{font-size:1rem;padding:.75rem;text-align:center}
+.thumb-card .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Post layout and spacing */
+.post-body{font-size:1.25rem;line-height:2.375;font-family: Georgia, 'Times New Roman', serif;font-weight:300;color:#212931;margin:0 auto;padding:0 1rem}
+.post-body p{margin-bottom:2rem;text-align:justify;hyphens:auto}
+.post-body h2{margin-top:50px}
+
+/* Central article container placed over background (uniform for all articles) */
+.article-wrap{width:1200px;max-width:1200px;margin:40px auto;background:#FFFFFF;padding:50px;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,0.15);transition:transform .18s ease, box-shadow .18s ease}
+@media (max-width:1300px){
+  .article-wrap{width:calc(100% - 2rem);max-width:100%;margin:24px auto;padding:40px}
+}
+.article-wrap:hover{transform:translateY(-4px);box-shadow:0 30px 70px rgba(0,0,0,0.18)}
+@media (prefers-reduced-motion: reduce){
+  .article-wrap{transition:none}
+}
+@media (max-width:700px){
+  .article-wrap{margin:1rem;padding:24px}
+}  
+
+/* Footer contact (static, centered) */
+.site-footer .contact-bar{display:flex;gap:.75rem;align-items:center;justify-content:center;margin-top:.75rem}
+.site-footer .contact-bar a{color:var(--text);font-weight:600;text-decoration:none;font-size:16px}
+.site-footer .contact-bar .linkedin-logo{color:#0077B5}
+
+/* Dropdown toggle button (mobile) */
+.dropdown-toggle{display:none;border:0;background:transparent;padding:.25rem .5rem;cursor:pointer;font-size:1rem}
+.dropdown-toggle:focus{outline:2px solid var(--links);border-radius:4px}
+
+.nav-toggle{display:none;background:transparent;border:0;font-size:1.25rem}
+
+/* Page */
+.page{padding:2rem 0}
+.page-title{color:var(--titles);font-family:'Montserrat',sans-serif;margin-top:0}
+.intro{margin:0 0 1.5rem}
+
+/* Cards grid */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.25rem;max-width:1100px;margin:0 auto;justify-content:center}
+@media (min-width:1200px){
+  .cards{grid-template-columns:repeat(4,1fr)}
+} 
+.card{background:#fff;border:1px solid var(--borders);border-radius:6px;overflow:hidden}
+.card a{color:inherit;text-decoration:none;display:block}
+.card h3{font-size:1rem;padding:.75rem}
+.thumb{aspect-ratio:16/9;overflow:hidden;background:var(--titles)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb.placeholder{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+
+/* Article banner */
+
+.article-banner{width:100%;aspect-ratio:16/9;object-fit:cover;border:none;display:block;background:transparent}
+
+/* Standardized article images (no crop) */
+.post-banner, .article-banner { position:relative; display:flex; align-items:center; justify-content:center; background:transparent; overflow:hidden; padding:0; border:none }
+.post-banner img, .article-banner img { display:block; margin:0 auto; max-width:100%; width:auto; height:auto; object-fit:contain; object-position:center; max-height:400px }
+
+/* Logo overlay centered on article banner */
+.post-top-logo{ text-align:center; margin-bottom:1rem }
+.post-top-logo__link{ display:inline-block }
+.post-top-logo img{ width:clamp(260px,24vw,560px); height:auto; display:inline-block }
+@media (max-width:1024px){ .post-top-logo img{ width:clamp(180px,28vw,420px) } }
+@media (max-width:768px){ .post-top-logo img{ width:clamp(160px,32vw,360px) } }
+
+/* Make banners smaller on narrow screens */
+@media (max-width:768px){
+  .post-banner img, .article-banner img { max-height:300px }
+}
+
+/* Thumbnails: ensure centered crop */
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;margin:0 auto} 
+
+/* Prev/Next layout — consolidated below */
+
+/* NOTE: full consolidated rules appear later to avoid duplication */
+
+/* Footer */
+.site-footer{padding:1rem 0;margin-top:2rem;border-top:1px solid var(--borders);text-align:center;background:var(--menu);color:var(--text)}
+.site-footer .contact-bar{display:flex;gap:.75rem;align-items:center;justify-content:center;margin-top:.75rem}
+.site-footer .contact-bar a{color:var(--text);font-weight:600;text-decoration:none;font-size:16px}
+.site-footer .contact-bar .linkedin-logo{color:#0077B5}
+
+/* Responsive */
+@media (max-width:800px){
+  .main-nav{display:none}
+  .main-nav.open{display:block}
+  .nav-toggle{display:block}
+  .header-inner{gap:.5rem}
+  .main-nav > ul{flex-direction:column;background:var(--menu);padding:1rem;border-radius:6px} 
+
+  /* Dropdown behavior on mobile */
+  .dropdown{position:static}
+  .dropdown-toggle{display:inline-block}
+  .dropdown-menu{position:static;border:0;padding:0;margin:0;min-width:0;display:none}
+  .dropdown-menu li a{display:block;padding:.5rem .75rem}
+  .dropdown.open > .dropdown-menu{display:block}
+}
+
+/* Small helpers */
+h2{color:var(--titles);font-family:'Montserrat',sans-serif}
+
+/* Typography for titles and CTAs */
+h1,h2,h3{color:var(--titles);font-family:'Montserrat',sans-serif}
+a, .share, .brand{font-family:'Poppins',sans-serif}
+
+/* Post styling */
+.post-header{margin-bottom:1rem}
+.post-title{font-size:2rem;margin:0}
+.post-meta{color:#666;font-size:.9rem;margin-top:.25rem}
+.post-banner{margin:1rem 0}
+/* Post body typography (serif for readability) */
+.post-body{font-size:1.25rem;line-height:2.375;font-family: Georgia, 'Times New Roman', serif;font-weight:300;color:#212931;margin:0 auto;padding:0 1rem}
+.post-body p{margin-bottom:2rem;text-align:justify;hyphens:auto}
+.post-body h2{margin-top:50px}
+
+/* Article container adjustments - fixed updated width */
+.article-wrap{width:1200px;max-width:1200px;margin:40px auto;background:#FFFFFF;padding:50px;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,0.15);transition:transform .18s ease, box-shadow .18s ease}
+@media (max-width:1300px){
+  .article-wrap{width:calc(100% - 2rem);max-width:100%;margin:24px auto;padding:40px}
+}
+.article-wrap:hover{transform:translateY(-4px);box-shadow:0 30px 70px rgba(0,0,0,0.18)}
+@media (prefers-reduced-motion: reduce){
+  .article-wrap{transition:none}
+}
+@media (max-width:700px){
+  .article-wrap{margin:1rem;padding:24px}
+}  
+
+/* Markdown image figure */
+.md-figure{margin:1rem 0;text-align:center}
+.md-figure img{display:block;margin:0 auto;max-width:100%;height:auto;object-fit:cover}
+.md-figure figcaption{font-size:.85rem;color:#666;margin-top:.35rem}
+
+/* Prev/Next layout - Minimalist design */
+.related{margin-top:2rem;text-align:center}
+.related-title{margin-bottom:1.5rem;text-align:center;font-family:'Montserrat',sans-serif;color:#D98C3C}
+.prev-next{display:flex;gap:2rem;justify-content:space-between;align-items:flex-start}
+.prev, .next{flex:1;max-width:45%}
+.prev-link, .next-link{display:flex;flex-direction:row;align-items:center;gap:.75rem;text-decoration:none;color:var(--text);background:transparent;padding:0;border:0;min-height:auto}
+.prev-link{justify-content:flex-start}
+.next-link{justify-content:flex-end}
+.prev-link .arrow{font-family:'Poppins',sans-serif;color:#FF7F11;font-weight:700;text-transform:uppercase;font-size:.85rem;line-height:1.2;display:inline-flex;align-items:center;white-space:nowrap;gap:.25rem}
+.next-link .arrow{font-family:'Poppins',sans-serif;color:#FF7F11;font-weight:700;text-transform:uppercase;font-size:.85rem;line-height:1.2;display:inline-flex;align-items:center;white-space:nowrap;gap:.25rem}
+.prev-link .pn-title{font-weight:500;font-family:'Roboto',sans-serif;color:#333333;font-size:.9rem;line-height:1.4;margin:0;text-align:left}
+.next-link .pn-title{font-weight:500;font-family:'Roboto',sans-serif;color:#333333;font-size:.9rem;line-height:1.4;margin:0;text-align:right}
+.pn-thumb.small{flex:0 0 80px;width:80px;height:80px;overflow:hidden;border-radius:4px;background:transparent}
+.pn-thumb.small img{width:100%;height:100%;object-fit:cover;border-radius:4px;display:block}
+.pn-thumb.small:empty{display:none}
+
+/* Focus styles for accessibility */
+.prev-link:focus-visible, .next-link:focus-visible{outline:2px solid #FF7F11;outline-offset:4px;border-radius:2px}
+
+@media (max-width:700px){
+  .prev-next{flex-direction:column;gap:1.5rem;align-items:stretch}
+  .prev, .next{width:100%;max-width:100%}
+  .prev-link, .next-link{flex-direction:column;align-items:center;text-align:center}
+  .pn-thumb.small{flex:0 0 64px;width:64px;height:64px;margin-top:.25rem}
+  .pn-thumb.small img{border-radius:4px}
+} 
+
+/* Share buttons */
+.share-buttons{display:flex;gap:.5rem;align-items:center}
+.share{background:var(--links);color:#fff;padding:.35rem .6rem;border-radius:6px;text-decoration:none;cursor:pointer;border:0;display:inline-flex;align-items:center;justify-content:center}
+.copy-link{background:#fff;color:var(--links);border:1px solid var(--links);padding:.35rem .6rem}
+.share.twitter{background:#1DA1F2}
+.share.facebook{background:#1877F2}
+.share.linkedin{background:#0077B5}
+.share i{color:#fff}
+.copy-link i{color:var(--links)}
+
+/* Ensure cards images are 16/9 and cover */
+.thumb{aspect-ratio:16/9;overflow:hidden;background:var(--titles)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Mobile: single column */
+@media (max-width:600px){
+  .cards{grid-template-columns:1fr}
+}

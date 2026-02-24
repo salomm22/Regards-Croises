@@ -1,0 +1,15 @@
+<article class="card thumb-card">
+  <!-- THUMB START: slug={{ item.fileSlug }} title={{ item.data.title | default('NO_TITLE') }} img={{ item.data.image | default('NO_IMG') }} -->
+  <a href="{{ item.url }}">
+    <div class="thumb">
+      {% set imgsrc = (item.data.image or site.defaultImage) %}
+      {% if imgsrc and '.svg' in imgsrc %}
+        <img src="{{ imgsrc }}" alt="{{ item.data.imageAlt or item.data.title }}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;" />
+      {% else %}
+        {% imageOptim imgsrc, (item.data.imageAlt or item.data.title), '800px', { widths: [800], formats: ['avif','webp','jpeg'] } %}
+      {% endif %}
+    </div>
+    <h3 class="thumb-title">{{ item.data.title | italicizeTitles | safe }}</h3>
+  </a>
+  <!-- THUMB END: slug={{ item.fileSlug }} -->
+</article>

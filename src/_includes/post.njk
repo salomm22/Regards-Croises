@@ -1,0 +1,116 @@
+---
+layout: base.njk
+bodyClass: post
+---
+<article class="post">
+  <div class="post-top-logo">
+    <a href="/" class="post-top-logo__link" aria-label="{{ site.title }}">
+      <img src="/assets/images/Logo.svg" alt="{{ site.title }}" />
+    </a>
+  </div>
+  <div class="article-wrap">
+  <header class="post-header">
+    <h1 class="post-title">{{ title | italicizeTitles | safe }}</h1>
+    <div class="post-meta">
+      <time datetime="{{ date | date('yyyy-MM-dd') }}">{{ date | date('d MMM yyyy') }}</time>
+      <span class="reading">• {{ content | readingTime }}</span>
+    </div>
+  </header>
+
+  {% if image %}
+  <div class="post-banner">
+    {% imageOptim image, (imageAlt or title) %}
+  </div>
+  {% endif %}
+
+  <div class="post-body">
+    {{ content | safe }}
+  </div>
+
+  <!-- Disqus comments start -->
+  <div id="disqus_thread"></div>
+  <script>
+    var disqus_config = function () {
+      this.page.url = "{{ page.url | url }}";
+      this.page.identifier = "{{ page.fileSlug }}";
+    };
+    (function() {
+      var d = document, s = d.createElement("script");
+      s.src = "https://YOUR_DISQUS_SHORTNAME.disqus.com/embed.js";
+      s.setAttribute("data-timestamp", +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  </script>
+  <noscript>Please enable JavaScript to view the comments powered by Disqus.</noscript>
+  <!-- Disqus comments end -->
+  <div class="post-share">
+    {% include "components/share.njk" %}
+  </div>
+
+  <aside class="related">
+    <h3 class="related-title">Articles similaires</h3>
+    <div class="prev-next">
+      {% set currentItem = null %}
+      {% for a in collections.articles %}
+        {% if a.url == page.url or (a.fileSlug and page.fileSlug and a.fileSlug == page.fileSlug) or (a.data.title and title and a.data.title == title) %}
+          {% set currentItem = a %}
+        {% endif %}
+      {% endfor %}
+      {% set currentCat = (currentItem and currentItem.data and currentItem.data.category) or '' %}
+      {% set currentCatN = (currentCat | trim | lower) %}
+
+      {# Build indexes of collection items that match currentCat (normalized) #}
+      {% set matches = [] %}
+      {% for i in range(0, collections.articles | length) %}
+        {% set a = collections.articles[i] %}
+        {% set aCat = (a.data and (a.data.category or '') ) | trim | lower %}
+        {% if aCat == currentCatN %}
+          {% set matches = matches + [i] %}
+        {% endif %}
+      {% endfor %}
+
+      {% set foundPos = -1 %}
+      {% for j in range(0, matches | length) %}
+        {% set idxInCollection = matches[j] %}
+        {% set candidate = collections.articles[idxInCollection] %}
+        {% set candidateSlug = candidate.fileSlug or '' %}
+        {% set candidateTitleN = (candidate.data.title or '') | trim | lower %}
+        {% if candidate.url == page.url or (candidateSlug and page.fileSlug and candidateSlug == page.fileSlug) or (candidateTitleN == (title | trim | lower)) %}
+          {% set foundPos = j %}
+        {% endif %}
+      {% endfor %}
+
+      {% set prev = (collections.articles[matches[foundPos-1]] if foundPos > 0 else null) %}
+      {% set next = (collections.articles[matches[foundPos+1]] if (foundPos >= 0 and (foundPos+1) < (matches | length) ) else null) %}
+
+      <div class="prev">
+        {% if prev %}
+        <a href="{{ prev.url }}" class="prev-link" aria-label="Article précédent: {{ prev.data.title }}">
+          <span class="arrow">&lsaquo;&nbsp;PRÉCÉDENT</span>
+          <div class="pn-thumb small">
+            {% if prev.data.image %}
+            {% imageOptim prev.data.image, (prev.data.imageAlt or prev.data.title), '80px', { preset: 'small' } %}
+            {% endif %}
+          </div>
+          <div class="pn-title">{{ prev.data.title | italicizeTitles | safe }}</div>
+        </a>
+        {% endif %}
+      </div>
+
+      <div class="next">
+        {% if next %}
+        <a href="{{ next.url }}" class="next-link" aria-label="Article suivant: {{ next.data.title }}">
+          <div class="pn-title">{{ next.data.title | italicizeTitles | safe }}</div>
+          <div class="pn-thumb small">
+            {% if next.data.image %}
+            {% imageOptim next.data.image, (next.data.imageAlt or next.data.title), '80px', { preset: 'small' } %}
+            {% endif %}
+          </div>
+          <span class="arrow">SUIVANT &rsaquo;</span>
+        </a>
+        {% endif %}
+      </div>
+    </div>
+  </aside>
+  </div>
+</article>
